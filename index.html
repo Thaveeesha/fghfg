@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultra Modern Registration Form by Group AC</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+            --surface: rgba(15, 23, 42, 0.95);
+            --surface-light: rgba(30, 41, 59, 0.8);
+            --text: #f8fafc;
+            --text-dim: #cbd5e1;
+            --glow: rgba(99, 102, 241, 0.5);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 30%, #334155 70%, #475569 100%);
+            font-family: 'Space Grotesk', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            color: var(--text);
+        }
+        
+        /* ANIMATED BACKGROUND PATTERNS */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+                rgba(99, 102, 241, 0.25) 0%, 
+                rgba(139, 92, 246, 0.15) 25%, 
+                rgba(6, 182, 212, 0.1) 50%,
+                transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+        
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 5% 15%, rgba(99, 102, 241, 0.6) 3px, transparent 3px),
+                radial-gradient(circle at 95% 85%, rgba(139, 92, 246, 0.5) 4px, transparent 4px),
+                radial-gradient(circle at 25% 60%, rgba(6, 182, 212, 0.4) 2px, transparent 2px),
+                radial-gradient(circle at 75% 10%, rgba(99, 102, 241, 0.45) 2px, transparent 2px),
+                radial-gradient(circle at 15% 90%, rgba(139, 92, 246, 0.55) 3px, transparent 3px),
+                radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.3) 2px, transparent 2px);
+            background-size: 
+                400px 500px, 450px 550px, 350px 450px, 380px 480px, 420px 520px, 370px 470px;
+            animation: floatPatterns 30s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        @keyframes floatPatterns {
+            0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+            25% { transform: translate(40px, -40px) rotate(90deg); }
+            50% { transform: translate(-30px, 30px) rotate(180deg); }
+            75% { transform: translate(20px, -20px) rotate(270deg); }
+        }
+        
+        /* PARTICLES */
+        .particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* MAIN CONTAINER */
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 2rem 1rem;
+        }
+        
+        .form-container {
+            background: var(--surface);
+            backdrop-filter: blur(25px) saturate(180%);
+            border-radius: 24px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 700px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(255, 255, 255, 0.05),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                0 0 50px rgba(99, 102, 241, 0.1);
+            position: relative;
+            overflow: hidden;
+            transform: translateY(50px) scale(0.95);
+            opacity: 0;
+            animation: formAppear 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+            margin: 20px auto;
+        }
+        
+        @keyframes formAppear {
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+        
+        /* FORM CONTAINER ROTATING BORDER */
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: conic-gradient(
+                from 0deg,
+                rgba(99, 102, 241, 0.5),
+                rgba(139, 92, 246, 0.7),
+                rgba(6, 182, 212, 0.5),
+                rgba(99, 102, 241, 0.3),
+                rgba(139, 92, 246, 0.5)
+            );
+            border-radius: 26px;
+            animation: rotateBorder 8s linear infinite;
+            z-index: -1;
+        }
+        
+        .form-container::after {
+            content: '';
+            position: absolute;
+            inset: 1px;
+            background: var(--surface);
+            border-radius: 23px;
+            z-index: -1;
+        }
+        
+        @keyframes rotateBorder {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes rotateBorderSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes rotateBorderFast {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* TITLE STYLING */
+        h2 {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6, #06b6d4, #6366f1);
+            background-size: 400% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(99, 102, 241, 0.5));
+            position: relative;
+            z-index: 2;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* FORM STYLING */
+        .form-row {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-end;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        
+        .form-row:nth-child(1) { animation-delay: 0.1s; }
+        .form-row:nth-child(2) { animation-delay: 0.15s; }
+        .form-row:nth-child(3) { animation-delay: 0.2s; }
+        .form-row:nth-child(4) { animation-delay: 0.25s; }
+        .form-row:nth-child(5) { animation-delay: 0.3s; }
+        .form-row:nth-child(6) { animation-delay: 0.35s; }
+        .form-row:nth-child(7) { animation-delay: 0.4s; }
+        .form-row:nth-child(8) { animation-delay: 0.45s; }
+        .form-row:nth-child(9) { animation-delay: 0.5s; }
+        .form-row:nth-child(10) { animation-delay: 0.55s; }
+        
+        @keyframes slideInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .form-group {
+            flex: 1;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.15s; }
+        
+        .form-group label,
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 0.75rem;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.025em;
+        }
+        
+        .input-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            background: var(--surface-light);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        
+        .input-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(99, 102, 241, 0.25), 
+                rgba(139, 92, 246, 0.2),
+                rgba(6, 182, 212, 0.15),
+                transparent);
+            transition: left 0.8s ease;
+            z-index: 1;
+        }
+        
+        .input-wrapper::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: conic-gradient(
+                from var(--rotation, 0deg),
+                rgba(99, 102, 241, 0.3),
+                rgba(139, 92, 246, 0.4),
+                rgba(6, 182, 212, 0.3),
+                rgba(99, 102, 241, 0.2)
+            );
+            border-radius: 18px;
+            opacity: 0;
+            transition: all 0.6s ease;
+            z-index: -1;
+            animation: rotateBorderSlow 12s linear infinite;
+        }
+        
+        .input-wrapper:hover {
+            border-color: rgba(99, 102, 241, 0.4);
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 
+                0 15px 40px rgba(99, 102, 241, 0.25),
+                0 5px 20px rgba(139, 92, 246, 0.15),
+                0 0 30px rgba(6, 182, 212, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            background: linear-gradient(135deg, 
+                rgba(30, 41, 59, 0.9), 
+                rgba(51, 65, 85, 0.8),
+                rgba(30, 41, 59, 0.9));
+        }
+        
+        .input-wrapper:hover::before {
+            left: 100%;
+        }
+        
+        .input-wrapper:hover::after {
+            opacity: 1;
+        }
+        
+        .input-wrapper:focus-within {
+            border-color: var(--primary);
+            box-shadow: 
+                0 0 40px rgba(99, 102, 241, 0.4),
+                0 20px 60px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15),
+                0 0 0 2px rgba(99, 102, 241, 0.2);
+            transform: translateY(-6px) scale(1.04);
+        }
+        
+        .input-wrapper:focus-within::after {
+            opacity: 1;
+            animation-duration: 6s;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background: var(--surface-light);
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            border-radius: 16px;
+            outline: none;
+            color: var(--text);
+            font-size: 1rem;
+            font-family: inherit;
+            position: relative;
+            z-index: 2;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        
+        input::before, select::before, textarea::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: conic-gradient(
+                from 0deg,
+                rgba(99, 102, 241, 0.2),
+                rgba(139, 92, 246, 0.3),
+                rgba(6, 182, 212, 0.2),
+                rgba(99, 102, 241, 0.1)
+            );
+            border-radius: 18px;
+            opacity: 0;
+            z-index: -1;
+            animation: rotateBorderSlow 15s linear infinite;
+        }
+        
+        input:hover, select:hover, textarea:hover {
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 
+                0 15px 40px rgba(99, 102, 241, 0.25),
+                0 5px 20px rgba(139, 92, 246, 0.15),
+                0 0 30px rgba(6, 182, 212, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transform: translateY(-6px) scale(1.04);
+            background: linear-gradient(135deg, 
+                rgba(30, 41, 59, 0.9), 
+                rgba(51, 65, 85, 0.8),
+                rgba(30, 41, 59, 0.9));
+        }
+        
+        input:hover::before, select:hover::before, textarea:hover::before {
+            opacity: 1;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 
+                0 0 40px rgba(99, 102, 241, 0.4),
+                0 20px 60px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15),
+                0 0 0 2px rgba(99, 102, 241, 0.2);
+            transform: translateY(-7px) scale(1.05);
+        }
+        
+        input:focus::before, select:focus::before, textarea:focus::before {
+            opacity: 1;
+            animation-duration: 8s;
+        }
+        
+        /* Remove duplicate styling since all inputs now have the same effects */
+        
+        input::placeholder, textarea::placeholder {
+            color: var(--text-dim);
+            transition: all 0.3s ease;
+        }
+        
+        input:focus::placeholder, textarea:focus::placeholder {
+            opacity: 0.4;
+            transform: translateX(10px);
+        }
+        
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23cbd5e1' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 1rem center;
+            background-repeat: no-repeat;
+            background-size: 16px;
+            cursor: pointer;
+        }
+        
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        
+        .full-width {
+            width: 100%;
+        }
+        
+        /* CHOICE GROUPS */
+        .choice-group, .gender-box, .checkbox-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 0.75rem;
+        }
+        
+        .choice-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.25rem;
+            background: var(--surface-light);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+        }
+        
+        .choice-item::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: linear-gradient(135deg, 
+                rgba(99, 102, 241, 0.3), 
+                rgba(139, 92, 246, 0.25),
+                rgba(6, 182, 212, 0.2));
+            border-radius: 50%;
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+        
+        .choice-item::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: conic-gradient(
+                from var(--rotation, 0deg),
+                rgba(99, 102, 241, 0.4),
+                rgba(139, 92, 246, 0.5),
+                rgba(6, 182, 212, 0.4),
+                rgba(99, 102, 241, 0.3)
+            );
+            border-radius: 14px;
+            opacity: 0;
+            z-index: -1;
+            transition: all 0.6s ease;
+            animation: rotateBorderSlow 10s linear infinite;
+        }
+        
+        .choice-item:hover::before {
+            width: 300%;
+            height: 300%;
+            border-radius: 12px;
+        }
+        
+        .choice-item:hover::after {
+            opacity: 1;
+        }
+        
+        .choice-item:hover {
+            border-color: rgba(99, 102, 241, 0.6);
+            transform: translateY(-6px) scale(1.05);
+            box-shadow: 
+                0 15px 40px rgba(99, 102, 241, 0.3),
+                0 5px 20px rgba(139, 92, 246, 0.2),
+                0 0 30px rgba(6, 182, 212, 0.15);
+            background: linear-gradient(135deg, 
+                rgba(30, 41, 59, 0.95), 
+                rgba(51, 65, 85, 0.85));
+        }
+        
+        /* Radio and Checkbox styling for bare inputs */
+        .checkbox-group input[type="checkbox"], 
+        .gender-box input[type="radio"] {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid rgba(99, 102, 241, 0.3);
+            background: transparent;
+            cursor: pointer;
+            position: relative;
+            margin: 0;
+            padding: 0;
+            flex-shrink: 0;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 3;
+        }
+        
+        .checkbox-group input[type="checkbox"]::before,
+        .gender-box input[type="radio"]::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            background: conic-gradient(
+                from 0deg,
+                rgba(99, 102, 241, 0.6),
+                rgba(139, 92, 246, 0.7),
+                rgba(6, 182, 212, 0.6),
+                rgba(99, 102, 241, 0.5)
+            );
+            opacity: 0;
+            z-index: -1;
+            transition: all 0.5s ease;
+            animation: rotateBorderFast 8s linear infinite;
+        }
+        
+        .gender-box input[type="radio"] {
+            border-radius: 50%;
+        }
+        
+        .gender-box input[type="radio"]::before {
+            border-radius: 50%;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            border-radius: 6px;
+        }
+        
+        .checkbox-group input[type="checkbox"]::before {
+            border-radius: 10px;
+        }
+        
+        .checkbox-group input[type="checkbox"]:hover, 
+        .gender-box input[type="radio"]:hover {
+            transform: scale(1.2) rotate(5deg);
+            box-shadow: 
+                0 0 25px rgba(99, 102, 241, 0.8),
+                0 5px 15px rgba(139, 92, 246, 0.4);
+            border-color: rgba(99, 102, 241, 0.7);
+        }
+        
+        .checkbox-group input[type="checkbox"]:hover::before, 
+        .gender-box input[type="radio"]:hover::before {
+            opacity: 1;
+        }
+        
+        .checkbox-group input[type="checkbox"]:checked, 
+        .gender-box input[type="radio"]:checked {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-color: var(--primary);
+            box-shadow: 
+                0 0 30px rgba(99, 102, 241, 0.8),
+                0 5px 20px rgba(139, 92, 246, 0.5);
+            transform: scale(1.15);
+        }
+        
+        .checkbox-group input[type="checkbox"]:checked::before, 
+        .gender-box input[type="radio"]:checked::before {
+            opacity: 1;
+            animation-duration: 4s;
+        }
+        
+        .checkbox-group input[type="checkbox"]:checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .gender-box input[type="radio"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+        }
+        
+        /* SUBMIT BUTTON */
+        button[type="submit"] {
+            width: 100%;
+            padding: 1.25rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+            z-index: 2;
+        }
+        
+        button[type="submit"]::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.4), 
+                rgba(255, 255, 255, 0.3),
+                transparent);
+            transition: left 0.8s ease;
+            z-index: 1;
+        }
+        
+        button[type="submit"]::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: conic-gradient(
+                from var(--rotation, 0deg),
+                rgba(99, 102, 241, 0.8),
+                rgba(139, 92, 246, 1),
+                rgba(6, 182, 212, 0.8),
+                rgba(99, 102, 241, 0.6)
+            );
+            border-radius: 19px;
+            opacity: 0;
+            z-index: -1;
+            transition: all 0.6s ease;
+            animation: rotateBorderFast 6s linear infinite;
+        }
+        
+        button[type="submit"]:hover::before {
+            left: 100%;
+        }
+        
+        button[type="submit"]:hover::after {
+            opacity: 1;
+        }
+        
+        button[type="submit"]:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 
+                0 25px 60px rgba(99, 102, 241, 0.5),
+                0 10px 30px rgba(139, 92, 246, 0.3),
+                0 0 40px rgba(6, 182, 212, 0.2);
+            background: linear-gradient(135deg, 
+                rgba(99, 102, 241, 1) 0%, 
+                rgba(139, 92, 246, 1) 30%,
+                rgba(6, 182, 212, 1) 70%,
+                rgba(99, 102, 241, 1) 100%);
+        }
+        
+        button[type="submit"]:active {
+            transform: translateY(-4px) scale(1.02);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .checkbox-group, .gender-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="container">
+        <div class="form-container">
+            <h2>Registration Form</h2>
+            <form id="myForm">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Username:</label>
+                        <input type="text" id="uname" placeholder="Enter username">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address:</label>
+                        <input type="email" id="email" placeholder="Enter your email">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Password:</label>
+                        <input type="password" id="password" placeholder="Min 8 characters">
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password:</label>
+                        <input type="password" id="confirmPassword" placeholder="Re-enter password">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phone Number:</label>
+                        <input type="tel" id="phone" placeholder="Enter phone number">
+                    </div>
+                    <div class="form-group">
+                        <label>Age:</label>
+                        <input type="number" id="age" placeholder="Enter your age" min="1" max="120">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date of Birth:</label>
+                        <input type="date" id="dob">
+                    </div>
+                    <div class="form-group">
+                        <label>Country:</label>
+                        <select id="country">
+                            <option value="">--Select--</option>
+                            <option value="Sri Lanka">Sri Lanka</option>
+                            <option value="India">India</option>
+                            <option value="USA">USA</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label>Gender:</label>
+                <div class="gender-box">
+                    <input type="radio" name="gender" value="Male"> Male
+                    <input type="radio" name="gender" value="Female"> Female
+                </div>
+
+                <label>Educational Qualifications:</label>
+                <div class="checkbox-group">
+                    <input type="checkbox" name="edu" value="O/L"> O/L
+                    <input type="checkbox" name="edu" value="A/L"> A/L
+                    <input type="checkbox" name="edu" value="Degree"> Degree
+                </div>
+
+                <label>City (Optional):</label>
+                <input type="text" id="city" placeholder="Enter your city" class="full-width">
+
+                <label>Hobbies / Interests (Optional):</label>
+                <select id="hobbies" multiple class="full-width">
+                    <option value="Sports">Sports</option>
+                    <option value="Music">Music</option>
+                    <option value="Reading">Reading</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Gaming">Gaming</option>
+                </select>
+
+                <label>Short Bio (Optional):</label>
+                <textarea id="bio" placeholder="Tell us about yourself" class="full-width"></textarea>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms"> I agree to the terms and privacy policy
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="newsletter"> Enable notifications from this site 
+                </div>
+
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Mouse tracking for gradient effect
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = (e.clientX / window.innerWidth) * 100;
+            const mouseY = (e.clientY / window.innerHeight) * 100;
+            document.documentElement.style.setProperty('--mouse-x', `${mouseX}%`);
+            document.documentElement.style.setProperty('--mouse-y', `${mouseY}%`);
+        });
+
+        // Generate random particles
+        function generateParticles() {
+            const particles = document.querySelectorAll('.particle');
+            particles.forEach((particle, index) => {
+                const randomX = Math.random() * 100;
+                const randomDelay = Math.random() * 12;
+                const randomDuration = 10 + Math.random() * 15;
+                
+                particle.style.left = randomX + '%';
+                particle.style.animationDelay = randomDelay + 's';
+                particle.style.animationDuration = randomDuration + 's';
+            });
+        }
+
+        generateParticles();
+
+        // ORIGINAL FORM VALIDATION (EXACTLY AS PROVIDED)
+        document.getElementById("myForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+        
+            let uname = document.getElementById("uname").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let phone = document.getElementById("phone").value.trim();
+            let age = document.getElementById("age").value.trim();
+            let password = document.getElementById("password").value.trim();
+            let confirmPassword = document.getElementById("confirmPassword").value.trim();
+            let dob = document.getElementById("dob").value;
+            let genderSelected = document.querySelector('input[name="gender"]:checked');
+            let eduSelected = document.querySelectorAll('input[name="edu"]:checked');
+            let country = document.getElementById("country").value;
+            let city = document.getElementById("city").value.trim();
+            let terms = document.getElementById("terms").checked;
+        
+            if (uname === "") return alert("Username is required");
+            if (email === "") return alert("Email is required");
+            if (!email.includes("@") || !email.includes(".")) return alert("Enter a valid email");
+            if (password === "") return alert("Password is required");
+            if (password.length < 8) return alert("Password must be at least 8 characters");
+            if (confirmPassword === "") return alert("Please confirm your password");
+            if (password !== confirmPassword) return alert("Passwords do not match");
+            if (phone === "") return alert("Phone number is required");
+            if (age === "") return alert("Age is required");
+            if (isNaN(age) || age <= 0) return alert("Please enter a valid age");
+            if (parseInt(age) < 15) return alert("You must be at least 15 years old to register");
+            if (!dob) return alert("Please select your Date of Birth");
+            if (!genderSelected) return alert("Please select your gender");
+            if (eduSelected.length === 0) return alert("Please select at least one educational qualification");
+            if (country === "") return alert("Please select your country");
+            if (!terms) return alert("You must agree to the terms and privacy policy");
+        
+            alert("Form submitted successfully!");
+        });
+
+        // ORIGINAL RADIO BUTTON TOGGLE FUNCTIONALITY
+        let lastChecked = null;
+        document.querySelectorAll('input[name="gender"]').forEach(radio => {
+            radio.addEventListener('click', function() {
+                if (this === lastChecked) {
+                    this.checked = false;
+                    lastChecked = null;
+                } else {
+                    lastChecked = this;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
