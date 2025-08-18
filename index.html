@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ultra Modern Registration Form by Group AC</title>
+    <title>Registration Form by Group AC</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
         
@@ -33,7 +33,6 @@
             color: var(--text);
         }
         
-        /* ANIMATED BACKGROUND PATTERNS */
         body::before {
             content: '';
             position: fixed;
@@ -79,7 +78,6 @@
             75% { transform: translate(20px, -20px) rotate(270deg); }
         }
         
-        /* PARTICLES */
         .particles {
             position: fixed;
             width: 100%;
@@ -114,7 +112,6 @@
             }
         }
         
-        /* MAIN CONTAINER */
         .container {
             position: relative;
             z-index: 10;
@@ -153,7 +150,6 @@
             }
         }
         
-        /* FORM CONTAINER ROTATING BORDER */
         .form-container::before {
             content: '';
             position: absolute;
@@ -198,7 +194,6 @@
             to { transform: rotate(360deg); }
         }
         
-        /* TITLE STYLING */
         h2 {
             text-align: center;
             margin-bottom: 2.5rem;
@@ -220,7 +215,6 @@
             50% { background-position: 100% 50%; }
         }
         
-        /* FORM STYLING */
         .form-row {
             display: flex;
             gap: 1.5rem;
@@ -424,7 +418,6 @@
             animation-duration: 8s;
         }
         
-        /* Remove duplicate styling since all inputs now have the same effects */
         
         input::placeholder, textarea::placeholder {
             color: var(--text-dim);
@@ -455,7 +448,6 @@
             width: 100%;
         }
         
-        /* CHOICE GROUPS */
         .choice-group, .gender-box, .checkbox-group {
             display: flex;
             gap: 1rem;
@@ -538,7 +530,6 @@
                 rgba(51, 65, 85, 0.85));
         }
         
-        /* Radio and Checkbox styling for bare inputs */
         .checkbox-group input[type="checkbox"], 
         .gender-box input[type="radio"] {
             appearance: none;
@@ -645,7 +636,6 @@
             border-radius: 50%;
         }
         
-        /* SUBMIT BUTTON */
         button[type="submit"] {
             width: 100%;
             padding: 1.25rem;
@@ -726,7 +716,6 @@
             transform: translateY(-4px) scale(1.02);
         }
 
-        /* Responsive Design */
         @media (max-width: 768px) {
             .form-container {
                 padding: 2rem;
@@ -870,7 +859,6 @@
             document.documentElement.style.setProperty('--mouse-y', `${mouseY}%`);
         });
 
-        // Generate random particles
         function generateParticles() {
             const particles = document.querySelectorAll('.particle');
             particles.forEach((particle, index) => {
@@ -886,7 +874,6 @@
 
         generateParticles();
 
-        // ORIGINAL FORM VALIDATION (EXACTLY AS PROVIDED)
         document.getElementById("myForm").addEventListener("submit", function(e) {
             e.preventDefault();
         
@@ -923,7 +910,6 @@
             alert("Form submitted successfully!");
         });
 
-        // ORIGINAL RADIO BUTTON TOGGLE FUNCTIONALITY
         let lastChecked = null;
         document.querySelectorAll('input[name="gender"]').forEach(radio => {
             radio.addEventListener('click', function() {
@@ -937,4 +923,5 @@
         });
     </script>
 </body>
+
 </html>
